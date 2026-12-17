@@ -337,8 +337,8 @@ def cmd_price(asc):
         if "already" not in str(e).lower():
             raise
         print("✓ price already set")
-    # Availability: every territory.
-    territories = [ref("territories", t["id"]) for t in asc.all("/territories")]
+    # Availability: every territory but China mainland, which wants two more compliance forms before a new app can be submitted.
+    territories = [ref("territories", t["id"]) for t in asc.all("/territories") if t["id"] != "CHN"]
     body = {"data": {"type": "appAvailabilities",
                      "attributes": {"availableInNewTerritories": True},
                      "relationships": {"app": {"data": ref("apps", app["id"])},

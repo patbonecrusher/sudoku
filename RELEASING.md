@@ -10,6 +10,9 @@ App Store name "Plain Sudoku", bundle ID `com.patlaplante.Sudoku`. Personal sett
    The App Store Connect API cannot create the app record.
 2. App Privacy → Get Started → "Data Not Collected" → **Publish**. This has no public API either.
 
+The app is not sold in China mainland: with it on the list, App Store Connect refuses a new app until two more
+compliance forms are answered. `Tools/asc.py price` leaves it out.
+
 ## Each release
 
 ```sh
