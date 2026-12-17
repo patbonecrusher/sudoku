@@ -1,0 +1,14 @@
+{
+  "subtitle": "No ads. Never a guess.",
+  "description": "Completely free. No ads. No in-app purchases. No account.\n\nSudoku the way it should be: a clean board, a new puzzle whenever you want one, and never a puzzle that needs a guess. Nothing interrupts the game and nothing is for sale.\n\nFREE, WITH NO ADS\n• No ads of any kind: no banners, no videos between puzzles\n• No in-app purchases, coins, lives or subscriptions\n• No account and no sign-in\n• No tracking, and no network access at all\n\nA NEW PUZZLE EVERY TIME\nPuzzles are made on your device the moment you ask for one, so you will never run out and never see the same one twice. Every puzzle has exactly one solution, and it can always be reached by logic alone.\n\nFIVE LEVELS, HONESTLY GRADED\nA puzzle is as hard as the hardest step it takes, not as empty as it looks. Beginner needs one digit at a time. Easy pins a digit to one line of a box. Medium takes pairs and triples. Hard brings X-wings, swordfish and XY-wings. Expert adds W-wings, unique rectangles, jellyfish and chains.\n\nHINTS THAT TEACH\nA hint rings the next cell that can be worked out and tells you why, naming the technique when it takes more than a single. It never fills the cell in for you.\n\nNEW TO SUDOKU?\nAn illustrated How to Play page shows the one rule and the two questions that solve most puzzles, on a real board.\n\nEVERYTHING YOU NEED\n• Notes, pencilled in by hand or all at once, and tidied as digits go in\n• Mistakes marked as you go, or not at all if you would rather find your own\n• Unlimited undo\n• A clock, and best and average times for every level\n• Four board themes\n• iPhone and iPad, portrait or landscape, with a keyboard if you have one\n• Sound and haptics\n• VoiceOver reads every cell and its notes\n\nPICK UP WHERE YOU LEFT OFF\nYour puzzle is saved after every digit.\n\nWHY IS IT FREE?\nIt was made for the love of the game. There is nothing to unlock.",
+  "promotionalText": "Completely free: no ads, no in-app purchases, no account. A new puzzle whenever you want one, at five honestly graded levels, and never one that needs a guess.",
+  "keywords": "sudoku,puzzle,number,logic,brain,grid,classic,offline,free,notes,hints,expert",
+  "supportUrl": "https://github.com/patbonecrusher/sudoku/issues",
+  "marketingUrl": "https://patbonecrusher.github.io/sudoku/",
+  "privacyPolicyUrl": "https://patbonecrusher.github.io/sudoku/privacy.html",
+  "primaryCategory": "GAMES",
+  "primarySubcategoryOne": "GAMES_PUZZLE",
+  "primarySubcategoryTwo": "GAMES_BOARD",
+  "copyright": "2026 Patrick Laplante",
+  "reviewNotes": "No account or setup required. Launch the app, tap New Puzzle, choose a level and tap Play. A How to Play page opens before a first puzzle; tap Skip. Tap an empty cell and then a digit to enter it. The lightbulb gives a hint. The app makes no network requests."
+}
