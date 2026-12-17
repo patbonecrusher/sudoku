@@ -67,6 +67,7 @@ BUNDLE_ID = _bundle_id()
 L = _listing()
 LISTING = {k: L.get(k) for k in ("description", "promotionalText", "keywords", "supportUrl", "marketingUrl", "whatsNew")}
 SUBTITLE = L.get("subtitle", "")
+LOCALIZATIONS = L.get("localizations", {})
 PRIVACY_URL = L.get("privacyPolicyUrl", "")
 PRIMARY_CATEGORY = L.get("primaryCategory", "GAMES")
 SECONDARY_CATEGORY = L.get("secondaryCategory")
@@ -173,13 +174,18 @@ def editable_version(asc, app_id, required=True):
         "add a new version in App Store Connect to edit metadata or submit an update)")
 
 
-def en_localization(asc, version_id):
+def localization(asc, version_id, locale, attrs=None):
+    """The version's page in one language, added if it is not there yet. A new one must be given its text (`attrs`)."""
     locs = asc.get(f"/appStoreVersions/{version_id}/appStoreVersionLocalizations")["data"]
     for loc in locs:
-        if loc["attributes"]["locale"] == "en-US":
+        if loc["attributes"]["locale"] == locale:
             return loc
     return asc.post("/appStoreVersionLocalizations", "appStoreVersionLocalizations",
-                    {"locale": "en-US"}, {"appStoreVersion": ref("appStoreVersions", version_id)})
+                    {"locale": locale, **(attrs or {})}, {"appStoreVersion": ref("appStoreVersions", version_id)})
+
+
+def en_localization(asc, version_id):
+    return localization(asc, version_id, "en-US")
 
 
 # ----------------------------------------------------------------------------- commands
@@ -223,10 +229,26 @@ def cmd_metadata(asc):
     infos = asc.get(f"/apps/{app['id']}/appInfos")["data"]
     info = next((i for i in infos if i["attributes"]["appStoreState"] in
                  ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")), infos[0])
-    for il in asc.get(f"/appInfos/{info['id']}/appInfoLocalizations")["data"]:
-        if il["attributes"]["locale"] == "en-US":
-            asc.patch(f"/appInfoLocalizations/{il['id']}", "appInfoLocalizations", il["id"],
-                      {"subtitle": SUBTITLE, "privacyPolicyUrl": PRIVACY_URL})
+    info_locs = {il["attributes"]["locale"]: il for il in asc.get(f"/appInfos/{info['id']}/appInfoLocalizations")["data"]}
+    if "en-US" in info_locs:
+        il = info_locs["en-US"]
+        asc.patch(f"/appInfoLocalizations/{il['id']}", "appInfoLocalizations", il["id"],
+                  {"subtitle": SUBTITLE, "privacyPolicyUrl": PRIVACY_URL})
+
+    # Other languages: the "localizations" of listing.json, keyed by App Store locale (fr-FR, es-MX…).
+    # Anything a language leaves out (the URLs, usually) is taken from the English. Screenshots fall back to the English ones.
+    for locale, text in LOCALIZATIONS.items():
+        attrs = {k: text.get(k, val) for k, val in LISTING.items() if text.get(k, val) is not None}
+        loc = localization(asc, v["id"], locale, attrs)
+        asc.patch(f"/appStoreVersionLocalizations/{loc['id']}", "appStoreVersionLocalizations", loc["id"], attrs)
+        about = {"subtitle": text.get("subtitle", SUBTITLE), "privacyPolicyUrl": PRIVACY_URL}
+        if locale in info_locs:
+            il = info_locs[locale]
+            asc.patch(f"/appInfoLocalizations/{il['id']}", "appInfoLocalizations", il["id"], about)
+        else:
+            asc.post("/appInfoLocalizations", "appInfoLocalizations",
+                     {"locale": locale, "name": text.get("name", app["attributes"]["name"]), **about}, {"appInfo": ref("appInfos", info["id"])})
+        print(f"✓ {locale}")
     cats = {"primaryCategory": ref("appCategories", PRIMARY_CATEGORY)}
     if SECONDARY_CATEGORY:
         cats["secondaryCategory"] = ref("appCategories", SECONDARY_CATEGORY)
